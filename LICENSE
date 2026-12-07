@@ -1,0 +1,52 @@
+Door-Way — Proprietary Software License
+
+Copyright (c) 2026 <VENDOR NAME>. All rights reserved.
+
+This software and its source code are proprietary. They are licensed, not sold.
+No right is granted except as stated in a signed agreement or written order
+between <VENDOR NAME> ("the Vendor") and the customer ("the Licensee").
+
+1. Grant of licence
+   The Vendor grants the Licensee a non-exclusive, non-transferable licence to
+   install and use the number of copies, edition and term stated in the order.
+   Each deployment is bound to the customer named in the order.
+
+2. Restrictions
+   The Licensee may not: (a) sublicense, resell, rent, lease or distribute the
+   software; (b) remove or alter proprietary notices; (c) reverse engineer,
+   decompile or disassemble the software except where law expressly permits;
+   (d) use the software to provide a competing hosted service; (e) publish the
+   source code or licence keys.
+
+3. White-label rights
+   Where the order includes Enterprise rights, the Licensee may replace branding,
+   wording and vocabulary for its own organisation. Ownership of the software,
+   its structure and its source code remains with the Vendor.
+
+4. Data
+   All records created by the software are stored on the Licensee's devices and
+   belong to the Licensee. The Vendor has no access to them and is not a data
+   processor for that data.
+
+5. Support and updates
+   Support, updates and response times are those of the applicable support plan.
+   The Vendor may release new versions and may change features; no obligation to
+   maintain deprecated behaviour is implied.
+
+6. Warranty and liability
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. TO THE MAXIMUM
+   EXTENT PERMITTED BY LAW, THE VENDOR'S TOTAL LIABILITY UNDER THIS LICENCE IS
+   LIMITED TO THE FEES PAID FOR THE TWELVE MONTHS PRECEDING THE CLAIM. THE VENDOR
+   IS NOT LIABLE FOR INDIRECT OR CONSEQUENTIAL LOSS, INCLUDING LOSS OF DATA OR
+   LOSS OF BUSINESS, AND THE LICENSEE IS RESPONSIBLE FOR ITS OWN BACKUPS.
+
+7. Termination
+   The licence ends automatically if the Licensee breaches these terms. On
+   termination the Licensee must stop using and remove the software. Records
+   already stored on its devices may be retained by the Licensee.
+
+8. Governing law
+   This licence is governed by the laws of <JURISDICTION>, and the courts of
+   <JURISDICTION> have exclusive jurisdiction.
+
+Licence keys and private signing keys are confidential information of the Vendor.

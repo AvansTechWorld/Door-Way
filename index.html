@@ -1,249 +1,227 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'">
-<meta name="theme-color" content="#0a5560"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<meta name="theme-color" content="#0a5560">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <title>Door-Way</title>
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png">
-<script src="config.js"></script>
-<style>
-:root{--pn:#fff;--sg:#e1e9eb;--ac:#0a5560;--ink:#13262b;--mu:#5b6f75;--ln:#d3dde0;--bg:#f1f5f6;--in:#12805c;--out:#c2570c;--att:#2b5fa8;--er:#b3261e;--gold:#f2b705;--r:12px}
-*{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);touch-action:manipulation}
-header{background:var(--ac);color:#fff;display:flex;align-items:center;gap:14px;padding:8px 16px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px}.brand svg{width:34px;height:34px}
-nav{display:flex;gap:4px;margin-left:auto}nav button{min-height:44px;padding:0 16px;border:0;border-radius:var(--r);background:none;color:#fff;font:600 16px system-ui,"Segoe UI",sans-serif;cursor:pointer}
-nav button[aria-selected=true]{background:var(--pn);color:var(--ac)}
-main{max-width:860px;margin:0 auto;padding:16px}
-h2{font-size:24px;margin:0 0 10px}h3{font-size:18px;margin:18px 0 6px}
-.card{background:var(--pn);border:1px solid var(--ln);border-radius:var(--r);padding:18px;margin-bottom:16px}
-label{display:block;font-weight:600;font-size:14px;margin-bottom:3px}
-input,select{font:inherit;width:100%;min-height:48px;padding:8px 12px;border:1.5px solid var(--ln);border-radius:10px;background:var(--pn);color:var(--ink)}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.btn{font:600 16px system-ui,"Segoe UI",sans-serif;min-height:48px;padding:0 18px;border:2px solid var(--ac);border-radius:10px;background:var(--ac);color:#fff;cursor:pointer}
-.btn.g{background:var(--pn);color:var(--ac)}.btn.bad{background:var(--er);border-color:var(--er);color:#fff}
-.lk{background:none;border:0;color:var(--er);font:inherit;text-decoration:underline;cursor:pointer;min-height:40px;padding:6px}.lk.n{color:var(--ac)}
-.hint{color:var(--mu);font-size:14px;margin:4px 0}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:10px}.row>*{flex:1 1 160px}.row>.btn{flex:0 0 auto}
-.seg{display:flex;gap:6px;background:var(--sg);padding:4px;border-radius:14px;margin-bottom:12px}.seg button{flex:1;min-height:46px;border:0;border-radius:10px;background:none;font:600 16px system-ui,"Segoe UI",sans-serif;color:var(--mu);cursor:pointer}.seg button[aria-pressed=true]{background:var(--pn);color:var(--ac);box-shadow:0 1px 3px rgba(0,0,0,.15)}
-#idIn{font:700 34px system-ui,"Segoe UI",sans-serif;min-height:68px;text-align:center;letter-spacing:.05em;border-width:2px}
-.sug{display:grid;gap:6px;margin-top:8px}.sg{display:flex;justify-content:space-between;gap:8px;min-height:48px;align-items:center;padding:6px 14px;border:1.5px solid var(--ln);border-radius:10px;background:var(--pn);font:inherit;color:var(--ink);cursor:pointer;text-align:left}.sg span{color:var(--mu);font-size:14px}
-.res{margin-top:14px;border-radius:var(--r);padding:22px;min-height:210px;display:flex;flex-direction:column;justify-content:center;border:2px dashed var(--ln);background:var(--pn)}
-.res .mk{font:800 54px/1 system-ui,"Segoe UI",sans-serif}.res .nm{font-size:32px;font-weight:700;line-height:1.1;margin-top:6px}.res .mt{margin-top:4px}
-.res.in,.res.out,.res.att,.res.err,.res.dup{color:#fff;border:0}.res.in{background:var(--in)}.res.out{background:var(--out)}.res.att{background:var(--att)}.res.err{background:var(--er)}.res.dup{background:#44585f}
-.res .btn{align-self:flex-start;margin-top:14px;background:rgba(255,255,255,.2);border-color:#fff}
-.cnt{font-weight:700;margin:12px 0 4px}
-.tag{font-size:13px;font-weight:600;padding:1px 9px;border-radius:99px;background:var(--sg);color:var(--mu)}
-ul.pl{list-style:none;margin:0;padding:0}ul.pl li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--ln)}
-.sc{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--ln);white-space:nowrap}th{color:var(--mu)}
-.di{color:var(--in);font-weight:700}.do{color:var(--out);font-weight:700}
-details{border-top:1px solid var(--ln)}details:first-of-type{border-top:0}summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;align-items:center;gap:8px}
-dialog{background:var(--pn);color:var(--ink);border:0;border-radius:var(--r);padding:22px;width:min(380px,92vw)}dialog::backdrop{background:rgba(10,40,46,.6)}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:9;background:#13262b;color:#fff;padding:10px 16px;border-radius:12px;max-width:92vw;box-shadow:0 8px 24px rgba(0,0,0,.3)}#toast.err{background:var(--er)}
-#ttl{display:none;margin:0 0 10px}#ttl h2{font-size:32px;margin:0}
-.kiosk nav,.kiosk .seg,.kiosk #selRow,.kiosk #rec,.kiosk #recH,.kiosk #gb,.kiosk #welcome,.kiosk #bkb,.kiosk #inst{display:none!important}.kiosk #ttl{display:block}
-@media(max-width:700px){nav{width:100%;margin:0}nav button{flex:1;padding:0 4px;font-size:15px}main{padding:10px}#idIn{font-size:28px}.res .nm{font-size:26px}}
-@media(prefers-reduced-motion:no-preference){.res.in,.res.out,.res.att{animation:pop .3s}@keyframes pop{from{transform:scale(.96);opacity:.6}}}
-.sw{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.sw1{min-height:44px;padding:0 16px;border:3px solid transparent;border-radius:99px;color:#fff;font:600 15px system-ui,"Segoe UI",sans-serif;cursor:pointer}.sw1[aria-pressed=true]{border-color:var(--ink)}
-input[type=checkbox]{width:auto;min-height:0;margin-right:8px;accent-color:var(--ac)}input[type=color]{padding:2px}
-.bars{display:flex;align-items:flex-end;gap:2px;height:56px;margin-bottom:10px}.bars i{flex:1;background:var(--ac);border-radius:3px 3px 0 0;opacity:.85}
-</style></head><body>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="styles/app.css">
+<script type="module" src="src/main.js"></script>
+</head>
+<body>
 <header>
-<div class="brand"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="24" fill="#fff"/><path d="M22 80V46a26 26 0 0 1 52 0v34" fill="none" style="stroke:var(--ac)" stroke-width="9" stroke-linecap="round"/><path d="M36 80a12 12 0 0 1 24 0z" fill="#f2b705"/><path d="M48 56V46M35 60l-7-7M61 60l7-7" stroke="#f2b705" stroke-width="5" stroke-linecap="round"/></svg><span id="appn">Door-Way</span></div>
-<nav id="nav" role="tablist"><button role="tab" data-t="log" aria-selected="true">Check-in</button><button role="tab" data-t="now" aria-selected="false">Inside</button><button role="tab" data-t="recs" aria-selected="false">Records</button><button role="tab" data-t="set" aria-selected="false">Setup</button></nav><button class="btn g" id="inst" type="button" hidden>Install app</button>
+  <div class="brand">
+    <svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="24" fill="#fff"/><path d="M22 80V46a26 26 0 0 1 52 0v34" fill="none" style="stroke:var(--ac)" stroke-width="9" stroke-linecap="round"/><path d="M36 80a12 12 0 0 1 24 0z" fill="var(--gold)"/><path d="M48 56V46M35 60l-7-7M61 60l7-7" stroke="var(--gold)" stroke-width="5" stroke-linecap="round"/></svg>
+    <span class="titles"><span id="appn">Door-Way</span><span class="tagline" id="tagline" hidden></span></span>
+  </div>
+  <nav id="nav" role="tablist">
+    <button role="tab" data-t="log" aria-selected="true">Check-in</button>
+    <button role="tab" data-t="now" aria-selected="false">Inside</button>
+    <button role="tab" data-t="recs" aria-selected="false">Records</button>
+    <button role="tab" data-t="set" aria-selected="false">Setup</button>
+  </nav>
+  <button class="btn g" id="inst" type="button" hidden>Install app</button>
 </header>
+
 <main>
-<section id="log" data-tab>
-<div class="card" id="welcome" hidden><h2>Start here</h2><p>Add your people in <b>Setup</b> (import a CSV or type them in). Then check people in on this screen. Visitors who are not on the list can sign in as guests.</p><button class="btn" data-go="set">Open Setup</button></div>
-<div class="card" id="bkb" hidden><b>Time for a backup.</b> It has been over a week.<div style="margin-top:8px"><button class="btn g" id="bkn" type="button">Back up now</button></div></div>
-<div id="ttl"></div>
-<div class="seg" role="group" aria-label="What are you recording?"><button data-m="area">Library in / out</button><button data-m="event">Event attendance</button></div>
-<div class="row" id="selRow"><div><label for="pl" id="pll">Place</label><select id="pl"></select></div><button class="btn g" id="newP" type="button">+ New</button></div>
-<form id="gf" autocomplete="off"><label for="idIn">Type an ID or name, then press Enter</label><input id="idIn" autofocus autocapitalize="off" enterkeyhint="go" spellcheck="false"></form>
-<div class="sug" id="sug"></div>
-<div class="res" id="res" role="status" aria-live="polite"></div>
-<p id="gb"><button class="btn g" id="guestBtn" type="button">Guest? Sign in here</button> <button class="btn g" id="kb" type="button">Student view</button></p>
-<div class="cnt" id="cnt"></div>
-<h3 id="recH">Recent</h3><ul class="pl" id="rec"></ul>
-<p id="kx" hidden><button class="lk n" id="kxb" type="button">Staff only</button></p>
-</section>
+  <section id="log" data-tab>
+    <div class="card" id="welcome" hidden>
+      <h2>Start here</h2>
+      <p id="welcomeTxt"></p>
+      <button class="btn" data-go="set" type="button">Open Setup</button>
+    </div>
+    <div class="card" id="bkb" hidden>
+      <b>Time for a backup.</b> It has been over a week.
+      <div style="margin-top:8px"><button class="btn g" id="bkn" type="button">Back up now</button></div>
+    </div>
+    <div class="banner bad" id="volatile" hidden>Storage is unavailable on this device, so nothing will be saved after you close the tab. Use a normal browser window rather than private mode.</div>
+    <div id="ttl"></div>
+    <div class="seg" role="group" aria-label="What are you recording?">
+      <button data-m="area" id="modeArea" type="button">Check in / out</button>
+      <button data-m="event" id="modeEvent" type="button" hidden>Event attendance</button>
+    </div>
+    <div class="row" id="selRow">
+      <div><label for="pl" id="pll">Place</label><select id="pl"></select></div>
+      <button class="btn g" id="newP" type="button">+ New</button>
+    </div>
+    <form id="gf" autocomplete="off">
+      <label for="idIn">Type an ID or name, then press Enter</label>
+      <input id="idIn" autofocus autocapitalize="off" enterkeyhint="go" spellcheck="false">
+    </form>
+    <div class="sug" id="sug"></div>
+    <div class="res" id="res" role="status" aria-live="polite"></div>
+    <p id="gb">
+      <button class="btn g" id="guestBtn" type="button">Guest? Sign in here</button>
+      <button class="btn g" id="kb" type="button">Self-service view</button>
+    </p>
+    <div class="cnt" id="cnt"></div>
+    <h3 id="recH">Recent</h3>
+    <ul class="pl" id="rec"></ul>
+    <p id="kx" hidden><button class="lk n" id="kxb" type="button">Staff only</button></p>
+  </section>
 
-<section id="now" data-tab hidden class="card"><h2>Inside now</h2><p class="hint">Someone left without checking out? Tap Check out beside their name.</p>
-<div class="row"><div><label for="ns">Find someone</label><input id="ns" placeholder="Name or ID"></div></div><div id="nowA"></div>
-<h2 style="margin-top:24px">Event attendance today</h2><div id="nowE"></div></section>
+  <section id="now" data-tab hidden class="card">
+    <h2>Inside now</h2>
+    <p class="hint">Someone left without checking out? Use the check-out link beside their name.</p>
+    <div class="row"><div><label for="ns">Find someone</label><input id="ns" placeholder="Name or ID"></div></div>
+    <div id="nowA"></div>
+    <h2 style="margin-top:24px" id="nowETitle">Event attendance today</h2>
+    <div id="nowE"></div>
+  </section>
 
-<section id="recs" data-tab hidden class="card"><h2>Records</h2>
-<div class="row"><div><label for="rpd">Show</label><select id="rpd"><option value="today">Today</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="all">All time</option><option value="date">Pick a date</option></select></div><div id="rdw" hidden><label for="rd">Date</label><input type="date" id="rd"></div><div><label for="rp">Place</label><select id="rp"></select></div><div><label for="rq">Name or ID</label><input id="rq"></div><button class="btn g" id="rcsv" type="button">Download CSV</button></div>
-<p class="hint" id="rsum"></p><div id="stats"></div>
-<details><summary>Count by programme or department</summary><ul class="pl" id="rbk"></ul></details>
-<div class="sc"><table><thead id="rh"></thead><tbody id="rb"></tbody></table></div></section>
+  <section id="recs" data-tab hidden class="card">
+    <h2>Records</h2>
+    <div class="row">
+      <div><label for="rpd">Show</label>
+        <select id="rpd">
+          <option value="today">Today</option>
+          <option value="7">Last 7 days</option>
+          <option value="30">Last 30 days</option>
+          <option value="all">All time</option>
+          <option value="date">Pick a date</option>
+        </select>
+      </div>
+      <div id="rdw" hidden><label for="rd">Date</label><input type="date" id="rd"></div>
+      <div><label for="rp">Place</label><select id="rp"></select></div>
+      <div><label for="rq">Name or ID</label><input id="rq"></div>
+      <button class="btn g" id="rcsv" type="button" data-feature="csvExport">Download CSV</button>
+    </div>
+    <p class="hint" id="rsum"></p>
+    <div id="stats"></div>
+    <details><summary id="rbkSum">Count by group</summary><ul class="pl" id="rbk"></ul></details>
+    <div class="sc"><table><thead id="rh"></thead><tbody id="rb"></tbody></table></div>
+  </section>
 
-<section id="set" data-tab hidden class="card"><h2>Setup</h2>
-<details open><summary>People <span class="tag" id="pc"></span></summary>
-<form id="pf" class="row" autocomplete="off"><div><label for="pi">ID</label><input id="pi" required></div><div><label for="pn">Full name</label><input id="pn" required></div><div><label for="pr">Role</label><select id="pr"><option value="student">Student</option><option value="lecturer">Lecturer</option><option value="staff">Staff</option></select></div><div><label for="pg">Programme / department</label><input id="pg" list="gl"></div><button class="btn" type="submit">Save</button></form><datalist id="gl"></datalist>
-<div class="row"><div><label for="csv">Import a CSV with columns id, name, role, group</label><input type="file" id="csv" accept=".csv,text/csv"></div></div><p class="hint" id="im"></p>
-<div class="row"><div><label for="ps">Search people</label><input id="ps"></div></div><div class="sc"><table><tbody id="pb"></tbody></table></div></details>
-<details><summary>Places and groups</summary><div id="lists"></div></details>
-<details><summary>Look and feel</summary><div class="sw" id="sw"></div><div class="row"><div style="flex:0 0 110px"><label for="sac">Your colour</label><input type="color" id="sac"></div><button class="btn g" id="sacx" type="button">Use theme colour</button></div><label><input type="checkbox" id="fun">Friendly greetings and celebrations</label><label><input type="checkbox" id="snd">Sound and vibration</label></details>
-<details><summary>Options and PIN</summary>
-<div class="row"><div><label for="sa">App name</label><input id="sa" maxlength="40"></div><div><label for="scl">Library closing time (auto check-out)</label><input type="time" id="scl"></div></div>
-<div class="row"><div><label for="spin">Staff PIN (4+ characters)</label><input id="spin" type="password" autocomplete="new-password" maxlength="12"></div><button class="btn" id="spinB" type="button">Set PIN</button><button class="btn g" id="spinX" type="button" hidden>Turn off</button></div>
-<p class="hint">A PIN locks Records, Setup and Student view. It only hides screens, so lock the device too. There is no reset: if forgotten, put a spare <code>pin</code> in config.js.</p></details>
-<details><summary>Backup and archive</summary>
-<p class="hint">Everything is stored on this device only. Download a backup often. <span id="use"></span></p>
-<div class="row"><button class="btn g" id="bk" type="button">Download backup</button><div><label for="rs">Restore a backup (replaces everything)</label><input type="file" id="rs" accept=".json"></div></div>
-<div class="row"><div><label for="am">Archive entries older than (months)</label><input type="number" id="am" value="12" min="1"></div><button class="btn g" id="arc" type="button">Archive</button></div>
-<p class="hint">Archive downloads those entries as a file, then removes them from the device so it stays fast.</p>
-<button class="btn bad" id="wipe" type="button">Erase all entries and people</button></details>
-</section>
+  <section id="set" data-tab hidden class="card">
+    <h2>Setup</h2>
+    <div class="banner" id="plan"></div>
+
+    <details open>
+      <summary>People <span class="tag" id="pc"></span></summary>
+      <form id="pf" class="row" autocomplete="off">
+        <div><label for="pi">ID</label><input id="pi" required></div>
+        <div><label for="pn">Full name</label><input id="pn" required></div>
+        <div><label for="pr">Role</label><select id="pr"></select></div>
+        <div><label for="pg" id="pgl">Group</label><input id="pg" list="gl"></div>
+        <button class="btn" type="submit">Save</button>
+      </form>
+      <datalist id="gl"></datalist>
+      <div class="row">
+        <div><label for="csv">Import a CSV with columns id, name, role, group</label><input type="file" id="csv" accept=".csv,text/csv"></div>
+        <button class="btn g" id="pcsv" type="button" data-feature="csvExport">Export people CSV</button>
+      </div>
+      <p class="hint" id="im"></p>
+      <div class="row"><div><label for="ps">Search people</label><input id="ps"></div></div>
+      <div class="sc"><table><tbody id="pb"></tbody></table></div>
+    </details>
+
+    <details><summary id="listsSum">Places and groups</summary><div id="lists"></div></details>
+
+    <details>
+      <summary>Look and feel</summary>
+      <div class="sw" id="sw"></div>
+      <div class="row">
+        <div style="flex:0 0 110px"><label for="sac">Your colour</label><input type="color" id="sac"></div>
+        <button class="btn g" id="sacx" type="button">Use theme colour</button>
+      </div>
+      <label><input type="checkbox" id="fun"> Friendly greetings and celebrations</label>
+      <label><input type="checkbox" id="snd"> Sound and vibration</label>
+    </details>
+
+    <details data-feature="branding">
+      <summary>White label</summary>
+      <div id="branding"></div>
+    </details>
+
+    <details>
+      <summary>Options and PIN</summary>
+      <div class="row"><div><label for="sa">App name on this device</label><input id="sa" maxlength="40"></div></div>
+      <div class="row" data-feature="autoCheckout">
+        <div><label for="scl">Closing time (auto check-out)</label><input type="time" id="scl"></div>
+      </div>
+      <div data-feature="pin">
+        <div class="row">
+          <div><label for="spin">Staff PIN (4+ characters)</label><input id="spin" type="password" autocomplete="new-password" maxlength="12"></div>
+          <button class="btn" id="spinB" type="button">Set PIN</button>
+          <button class="btn g" id="spinX" type="button" hidden>Turn off</button>
+        </div>
+        <p class="hint">A PIN locks Records, Setup and the self-service exit. It only hides screens, so lock the device too. There is no reset: if it is forgotten, set a spare <code>sparePin</code> in config/tenant.js.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>License</summary>
+      <div id="lic"></div>
+    </details>
+
+    <details>
+      <summary>Backup and archive</summary>
+      <p class="hint">Everything is stored on this device only. Download a backup often.<span id="use"></span></p>
+      <div class="row">
+        <button class="btn g" id="bk" type="button">Download backup</button>
+        <div><label for="rs">Restore a backup (replaces everything)</label><input type="file" id="rs" accept=".json"></div>
+      </div>
+      <div class="row" data-feature="archives">
+        <div><label for="am">Archive entries older than (months)</label><input type="number" id="am" value="12" min="1"></div>
+        <button class="btn g" id="arc" type="button">Archive</button>
+      </div>
+      <p class="hint">Archive downloads those entries as a file, then removes them from this device so it stays fast.</p>
+      <div class="row" data-feature="cleanGuests">
+        <div><label for="cgm">Remove guest passes older than (months)</label><input type="number" id="cgm" value="6" min="1"></div>
+        <button class="btn g" id="cg" type="button">Clean up guests</button>
+      </div>
+      <button class="btn bad" id="wipe" type="button">Erase all entries and people</button>
+    </details>
+  </section>
 </main>
+
 <div id="toast" role="status" hidden></div>
-<dialog id="cd"><form method="dialog"><h2 id="ct"></h2><p id="cm"></p><div class="row"><button class="btn" id="cok" value="ok">OK</button><button class="btn g" value="cancel">Cancel</button></div></form></dialog>
-<dialog id="gd"><form id="gfm" autocomplete="off"><h2>Guest sign-in</h2><div class="row"><div><label for="gn">Your name</label><input id="gn" required maxlength="80"></div><div><label for="go">Organisation or reason (optional)</label><input id="go" maxlength="80"></div></div><p class="hint">You get a code. Type it when you leave.</p><div class="row"><button class="btn" type="submit">Sign in</button><button class="btn g" type="button" id="gc">Cancel</button></div></form></dialog>
-<dialog id="pd"><form id="pdf"><h2>Staff PIN</h2><label for="pin">Enter the PIN</label><input id="pin" type="password" autocomplete="off"><p class="hint" id="pe" role="alert"></p><div class="row"><button class="btn" type="submit">Unlock</button><button class="btn g" type="button" id="pc2">Cancel</button></div></form></dialog>
-<dialog id="nd"><form id="nf" autocomplete="off"><h2 id="nt">New place</h2><label for="nn" style="position:absolute;left:-9999px">Name</label><input id="nn" required maxlength="60"><div class="row" style="margin-top:10px"><button class="btn" type="submit">Add</button><button class="btn g" type="button" id="nc">Cancel</button></div></form></dialog>
-<script>
-const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),two=n=>String(n).padStart(2,'0'),norm=s=>String(s).trim().toUpperCase();
-const hm=t=>new Date(t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),dk=t=>{const d=new Date(t);return d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate())},tm=t=>dk(t)===dk(Date.now())?hm(t):dk(t)+' '+hm(t);
-const hash=s=>{let a=3735928559,b=1103547991;for(let i=0,c;i<s.length;i++){c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)};
-/* Storage: this device's own browser storage only. Settings+people in 'dw', entries in 'dw-log'. */
-const CFG=window.DW||{};
-let dirty=new Set,all=0,D={app:CFG.app||'Door-Way',areas:[...(CFG.areas||['Library'])],events:[...(CFG.events||[])],groups:[...(CFG.groups||[])],people:{},closing:CFG.closing||'',pin:'',kiosk:0,mode:'area',sel:{},fun:1,snd:1,theme:'lagoon',accent:'',bk:0},L=[];
-try{if(localStorage.getItem('dw')){Object.assign(D,JSON.parse(localStorage.getItem('dw')));L=JSON.parse(localStorage.getItem('dw-log')||'[]');if(L.length)all=1;Object.keys(localStorage).filter(k=>k.startsWith('dw-l:')).sort().forEach(k=>L.push(...JSON.parse(localStorage.getItem(k))))}
-else{const o=JSON.parse(localStorage.getItem('doorly-wpu')||'null');if(o){D.people=o.people||{};D.areas=o.areas||D.areas;D.events=o.events||[];D.pin=o.pin||'';D.groups=[...new Set([...(o.programmes||[]),...(o.departments||[])])];L=o.logs||[];all=1}}}catch(e){}
-const LK={area:'areas',event:'events'},LIST=k=>D[LK[k]],cur=()=>D.sel[D.mode]||'';
-const fixSel=()=>['area','event'].forEach(k=>{if(!LIST(k).includes(D.sel[k]))D.sel[k]=LIST(k)[0]||''});fixSel();
-let warned=0;function saveL(){if(all){Object.keys(localStorage).filter(k=>k.startsWith('dw-l:')).forEach(k=>localStorage.removeItem(k));L.forEach(l=>dirty.add(dk(l.t)));all=0}
-dirty.forEach(d=>{const a=[];for(let i=L.length-1;i>=0;i--){const x=dk(L[i].t);if(x===d)a.push(L[i]);else if(x<d)break}a.reverse();a.length?localStorage.setItem('dw-l:'+d,JSON.stringify(a)):localStorage.removeItem('dw-l:'+d)});dirty.clear()}
-function save(l){try{localStorage.setItem('dw',JSON.stringify(D));if(l)saveL();return true}catch(e){if(!warned++)toast('Storage is full. Download a backup, then archive old entries.','err');return false}}
-const LBL={IN:'In',OUT:'Out',ATT:'Attended'},ROLE={student:'Student',lecturer:'Lecturer',staff:'Staff',guest:'Guest'},RL=r=>ROLE[r]||'Student',who=l=>RL(l.r)+(l.g?' · '+l.g:'');
-let tt;function toast(m,k,fn){const t=$('toast');clearTimeout(tt);t.className=k||'';t.textContent=m;t.hidden=false;tt=setTimeout(()=>t.hidden=true,k?7000:3500)}
-const GR={IN:['Welcome','Good to see you','Come on in','Great to have you'],OUT:['See you soon','Take care','Safe travels','Come back soon'],ATT:['Thanks for coming','You made it','Glad you are here']},pick=a=>a[Math.floor(Math.random()*a.length)];
-function beep(f){if(!D.snd)return;try{navigator.vibrate&&navigator.vibrate(50);const a=beep.a||(beep.a=new AudioContext()),o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.value=.07;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.12)}catch(e){}}
-function ask(t,m,ok='OK',bad){return new Promise(r=>{const d=$('cd');$('ct').textContent=t;$('cm').textContent=m;$('cok').textContent=ok;$('cok').classList.toggle('bad',!!bad);d.returnValue='';d.onclose=()=>r(d.returnValue==='ok');d.showModal()})}
-function dl(n,x,t='text/csv'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([x],{type:t}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)}
-/* Check-in screen */
-let timer,lastE=null,pend='';const MK={in:'IN',out:'OUT',att:'✓',err:'!',dup:'='};
-function show(c,h,b,e){clearTimeout(timer);lastE=e||null;const r=$('res');r.className='res '+c;r.innerHTML=`<div class="mk" aria-hidden="true">${MK[c]}</div><h2 style="margin:4px 0 0">${esc(h)}</h2>${b||''}${e?'<button class="btn" id="undo" type="button">Wrong? Undo</button>':''}`;timer=setTimeout(idle,7000)}
-function idle(){clearTimeout(timer);lastE=null;const r=$('res');r.className='res';r.innerHTML=cur()?`<h2>Ready</h2><p class="hint">${D.mode==='event'?'Type an ID or name to record attendance.':'Type an ID or name. First time checks in, second time checks out.'}</p>`:`<h2>Add a place first</h2><button class="btn" id="addFirst" type="button">+ New</button>`}
-$('res').onclick=e=>{const i=e.target.id;if(i==='undo'){const x=L.indexOf(lastE);if(x>=0){dirty.add(dk(lastE.t));L.splice(x,1);save(1);idle();render()}}if(i==='addFirst')openNew();if(i==='asGuest')openGuest(pend)};
-const lastFor=(id,p,k)=>{for(let i=L.length-1;i>=0;i--){const l=L[i];if(l.id===id&&l.p===p&&l.k===k)return l}};
-function record(p,note){const pl=cur(),m=D.mode,now=Date.now(),last=lastFor(p.id,pl,m),info=t=>`<div class="nm">${esc(p.name)}</div><div class="mt">${esc(who({r:p.type,g:p.group}))}</div><div class="mt">${esc(pl)} · ${p.type==='guest'?'Code ':'ID '}${esc(p.id)} · ${hm(t)}</div>`;
-if(last&&now-last.t<3000){beep(300);return show('dup','Already logged',info(last.t))}
-let d;if(m==='area')d=last&&last.d==='IN'?'OUT':'IN';else{if(last&&dk(last.t)===dk(now)){beep(300);return show('dup','Already logged today',info(last.t))}d='ATT'}
-const e={t:now,id:p.id,n:p.name,r:p.type,g:p.group||'',k:m,p:pl,d};L.push(e);dirty.add(dk(e.t));
-if(!save(1)){L.pop();return show('err','Not saved','<p class="mt">The entry could not be saved.</p>')}
-beep(d==='OUT'?600:880);let n=0;for(let i=L.length-1;i>=0&&dk(L[i].t)===dk(now);i--){const x=L[i];if(x.p===pl&&x.k===m&&x.d!=='OUT')n++}const ex=D.fun?`<p class="mt"><b>${pick(GR[d])}, ${esc(p.name.split(' ')[0])}!</b>${d!=='OUT'&&n%50===0?' 🎉 Number '+n+' today!':''}</p>`:'';
-show(d==='IN'?'in':d==='OUT'?'out':'att',d==='IN'?'Checked in':d==='OUT'?'Checked out':'Attendance recorded',info(now)+ex+(note?'<p class="mt">'+note+'</p>':''),e);render()}
-const find=q=>{q=q.trim().toLowerCase();return q.length<2?[]:Object.values(D.people).filter(p=>p.type!=='guest'&&(p.id.toLowerCase().startsWith(q)||p.name.toLowerCase().includes(q))).sort((a,b)=>a.name.localeCompare(b.name)).slice(0,6)};
-function handle(raw){const q=String(raw).trim();if(!q)return;if(!cur())return show('err','Nothing selected','<p class="mt">Add a place first.</p>');if(q.length<2)return show('err','Too short','<p class="mt">Type at least 2 characters.</p>');
-let p=D.people[norm(q)];if(!p){const ex=Object.values(D.people).filter(x=>x.name.toLowerCase()===q.toLowerCase());if(ex.length===1)p=ex[0]}
-if(!p){if(find(q).length){show('dup','Tap your name','<p class="mt">Tap your name in the list above, or type your full ID.</p>');return false}pend=q;show('err','Not found',`<p class="mt">"${esc(q)}" is not on the list. Check the ID, or sign in as a guest.</p><button class="btn" id="asGuest" type="button">Sign in as guest</button>`);return false}record(p)}
-const renderSug=()=>$('sug').innerHTML=find($('idIn').value).map(p=>`<button type="button" class="sg" data-i="${esc(p.id)}"><b>${esc(p.name)}</b><span>${esc(who({r:p.type,g:p.group}))} · ${esc(p.id)}</span></button>`).join('');
-$('idIn').oninput=renderSug;
-$('sug').onclick=e=>{const b=e.target.closest('[data-i]');if(b&&D.people[b.dataset.i]){$('idIn').value='';renderSug();record(D.people[b.dataset.i]);$('idIn').focus()}};
-$('gf').onsubmit=e=>{e.preventDefault();const v=$('idIn').value;if(v.trim()&&handle(v)!==false){$('idIn').value='';renderSug()}};
-document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{D.mode=b.dataset.m;save();render();idle();$('idIn').focus()});
-$('pl').onchange=()=>{D.sel[D.mode]=$('pl').value;save();render();idle();$('idIn').focus()};
-function openNew(){$('nt').textContent=D.mode==='event'?'New event':'New area';$('nn').value='';$('nd').showModal();$('nn').focus()}
-$('newP').onclick=openNew;$('nc').onclick=()=>$('nd').close();
-function addPlace(k,v){v=String(v).replace(/\s+/g,' ').trim();if(!v)return;const l=LIST(k),o=l.find(x=>x.toLowerCase()===v.toLowerCase());if(o)v=o;else l.push(v);D.sel[k]=v;save()}
-$('nf').onsubmit=e=>{e.preventDefault();addPlace(D.mode,$('nn').value);$('nd').close();render();idle();$('idIn').focus()};
-function openGuest(n){$('gfm').reset();$('gn').value=n||'';$('gd').showModal()}
-$('guestBtn').onclick=()=>openGuest('');$('gc').onclick=()=>$('gd').close();
-$('gfm').onsubmit=e=>{e.preventDefault();const name=$('gn').value.replace(/\s+/g,' ').trim();if(name.length<2)return;if(!cur()){$('gd').close();return handle('xx')}
-let id;do{id='G-'+(1000+Math.floor(Math.random()*9000))}while(D.people[id]);const p={id,name,type:'guest',group:$('go').value.trim()};D.people[id]=p;save();$('gd').close();record(p,D.mode==='area'?`Your code is <b>${id}</b>. Type it when you leave.`:'');$('idIn').focus()};
-function renderLog(){const L2=LIST(D.mode);document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===D.mode));
-$('ttl').innerHTML=cur()?`<h2>${esc(cur())}</h2><p class="hint">${D.mode==='area'?'Check in or out':'Event attendance'}</p>`:'';
-$('bkb').hidden=!(L.length>20&&(!D.bk||Date.now()-D.bk>6048e5));$('welcome').hidden=!(!Object.keys(D.people).length&&!L.length);$('pll').textContent=D.mode==='event'?'Event':'Area';$('newP').textContent=D.mode==='event'?'+ New event':'+ New area';
-$('pl').innerHTML=L2.map(x=>`<option${x===cur()?' selected':''}>${esc(x)}</option>`).join('')||'<option value="">None yet</option>';
-$('cnt').textContent=!cur()?'':D.mode==='area'?inside().filter(x=>x.p===cur()).length+' inside '+cur():new Set(L.filter(l=>l.k==='event'&&l.p===cur()&&dk(l.t)===dk(Date.now())).map(l=>l.id)).size+' attended '+cur()+' today';
-$('rec').innerHTML=L.slice(-6).reverse().map(l=>`<li><span>${esc(l.n)} <span class="hint">${esc(l.p)}</span></span><span class="${l.d==='OUT'?'do':'di'}">${LBL[l.d]}${l.a?' (auto)':''} · ${hm(l.t)}</span></li>`).join('')||'<li class="hint">No entries yet.</li>'}
-/* Inside now */
-function inside(){const m={};L.filter(l=>l.k==='area').sort((a,b)=>a.t-b.t).forEach(l=>m[l.p+'\u0001'+l.id]=l);return Object.values(m).filter(l=>l.d==='IN')}
-function out(list,at,auto){list.forEach(x=>{const t=at?at(x):Date.now();dirty.add(dk(t));L.push({t,id:x.id,n:x.n,r:x.r,g:x.g||'',k:'area',p:x.p,d:'OUT',...(auto?{a:1}:{})})});L.sort((a,b)=>a.t-b.t);save(1)}
-function autoOut(){if(!/^\d\d:\d\d$/.test(D.closing||''))return;const now=Date.now(),[h,m]=D.closing.split(':').map(Number),cl=x=>{const c=new Date(x.t);c.setHours(h,m,0,0);if(c.getTime()<x.t)c.setDate(c.getDate()+1);return c.getTime()},a=inside().filter(x=>cl(x)<=now);if(a.length){out(a,cl,1);render()}}
-function renderNow(){autoOut();const q=$('ns').value.trim().toLowerCase(),g={};inside().filter(x=>!q||x.n.toLowerCase().includes(q)||x.id.toLowerCase().includes(q)).forEach(x=>(g[x.p]=g[x.p]||[]).push(x));
-$('nowA').innerHTML=[...new Set([...D.areas,...Object.keys(g)])].map(n=>{const l=(g[n]||[]).sort((a,b)=>a.n.localeCompare(b.n));return`<h3>${esc(n)} <span class="tag">${l.length}</span> ${l.length?`<button class="lk n" data-all="${esc(n)}" type="button">Check all out</button>`:''}</h3><ul class="pl">${l.map(x=>`<li><span>${esc(x.n)} <span class="hint">${esc(who(x))}</span></span><span class="hint">in ${tm(x.t)} <button class="lk n" data-p="${esc(x.p)}" data-id="${esc(x.id)}" type="button">Check out</button></span></li>`).join('')||'<li class="hint">Nobody.</li>'}</ul>`}).join('');
-const td=dk(Date.now()),e={};L.filter(l=>l.k==='event'&&dk(l.t)===td).forEach(l=>(e[l.p]=e[l.p]||{})[l.id]=l);
-$('nowE').innerHTML=[...new Set([...D.events,...Object.keys(e)])].map(n=>{const l=Object.values(e[n]||{}).sort((a,b)=>a.n.localeCompare(b.n));return`<details><summary>${esc(n)} <span class="tag">${l.length}</span></summary><ul class="pl">${l.map(x=>`<li><span>${esc(x.n)} <span class="hint">${esc(who(x))}</span></span><span class="hint">${hm(x.t)}</span></li>`).join('')||'<li class="hint">Nobody yet.</li>'}</ul></details>`}).join('')||'<p class="hint">No events yet.</p>'}
-$('ns').oninput=renderNow;
-$('nowA').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.all){const l=inside().filter(x=>x.p===b.dataset.all);if(l.length&&await ask('Check everyone out?',l.length+' people are marked inside '+b.dataset.all+'.','Check all out',1)){out(l);render()}}else if(b.dataset.id){const x=inside().find(x=>x.p===b.dataset.p&&x.id===b.dataset.id);if(x){out([x]);render()}}};
-/* Records */
-$('rd').value=dk(Date.now());
-const csvCell=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'},sod=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()};
-const inPer=t=>{const v=$('rpd').value;return v==='all'||(v==='today'&&dk(t)===dk(Date.now()))||(v==='date'&&dk(t)===$('rd').value)||(v==='7'&&t>=sod(Date.now()-6*864e5))||(v==='30'&&t>=sod(Date.now()-29*864e5))};
-const rows=()=>{const q=$('rq').value.trim().toLowerCase(),p=$('rp').value;return L.filter(l=>inPer(l.t)&&(!p||l.k+'|'+l.p===p)&&(!q||l.id.toLowerCase().includes(q)||l.n.toLowerCase().includes(q))).sort((a,b)=>b.t-a.t)};
-let shown=[];
-function renderRecs(){const keep=$('rp').value,seen=new Set(),o=[];[...D.areas.map(p=>['area',p]),...D.events.map(p=>['event',p]),...L.map(l=>[l.k,l.p])].forEach(([k,p])=>{const v=k+'|'+p;if(!seen.has(v)){seen.add(v);o.push(`<option value="${esc(v)}">${esc(p)}</option>`)}});
-$('rp').innerHTML='<option value="">All places</option>'+o.join('');$('rp').value=seen.has(keep)?keep:'';$('rdw').hidden=$('rpd').value!=='date';
-const all=rows(),hd=!['today','date'].includes($('rpd').value);shown=all.slice(0,200);
-$('rh').innerHTML='<tr>'+(hd?'<th>Date</th>':'')+'<th>Time</th><th>Name</th><th>ID</th><th>Role</th><th>Group</th><th>Place</th><th>Action</th><th></th></tr>';
-$('rb').innerHTML=shown.map((l,i)=>`<tr>${hd?'<td>'+dk(l.t)+'</td>':''}<td>${hm(l.t)}</td><td>${esc(l.n)}</td><td>${esc(l.id)}</td><td>${RL(l.r)}</td><td>${esc(l.g)}</td><td>${esc(l.p)}</td><td class="${l.d==='OUT'?'do':'di'}">${LBL[l.d]}${l.a?' (auto)':''}</td><td><button class="lk" data-i="${i}" type="button">Delete</button></td></tr>`).join('');
-const ppl=new Map();all.forEach(l=>ppl.set(l.id,l));$('rsum').textContent=all.length?`${all.length} entries · ${ppl.size} people`+(all.length>200?'. Showing the latest 200; the CSV has all.':''):'No entries for this selection. Try All time.';
-const hrs=Array(24).fill(0),op={};let st=0,sn=0;[...all].reverse().forEach(l=>{if(l.d!=='OUT')hrs[new Date(l.t).getHours()]++;if(l.k==='area'){const k=l.p+'\u0001'+l.id;if(l.d==='IN')op[k]=l.t;else if(op[k]){if(!l.a){st+=l.t-op[k];sn++}delete op[k]}}});const mx=Math.max(...hrs);
-$('stats').innerHTML=mx?`<p class="hint">Arrivals by hour. Busiest: <b>${hrs.indexOf(mx)}:00</b>${sn?' · Average stay: <b>'+Math.round(st/sn/6e4)+' min</b>':''}</p><div class="bars">${hrs.map((n,h)=>`<i title="${h}:00 · ${n}" style="height:${Math.max(3,n/mx*100)}%"></i>`).join('')}</div>`:'';
-const g={};ppl.forEach(l=>{const k=l.g||'(none)';g[k]=(g[k]||0)+1});$('rbk').innerHTML=Object.entries(g).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<li><span>${esc(k)}</span><b>${n}</b></li>`).join('')}
-['rd','rq','rp','rpd'].forEach(i=>$(i).oninput=renderRecs);
-$('rb').onclick=async e=>{const b=e.target.closest('[data-i]');if(!b)return;const l=shown[+b.dataset.i];if(l&&await ask('Delete this entry?',`${l.n} · ${l.p} · ${LBL[l.d]} ${tm(l.t)}`,'Delete',1)){dirty.add(dk(l.t));L.splice(L.indexOf(l),1);save(1);render()}};
-$('rcsv').onclick=()=>dl('door-way-records.csv',[['date','time','id','name','role','group','place','action'],...rows().map(l=>[dk(l.t),two(new Date(l.t).getHours())+':'+two(new Date(l.t).getMinutes()),l.id,l.n,RL(l.r),l.g,l.p,LBL[l.d]+(l.a?' (auto)':'')])].map(r=>r.map(csvCell).join(',')).join('\n'));
-/* Setup */
-const LISTS=[['areas','Areas'],['events','Events'],['groups','Programmes and departments']];
-$('lists').innerHTML=LISTS.map(([k,t])=>`<h3>${t}</h3><ul class="pl" id="L_${k}"></ul><form class="row" data-add="${k}" autocomplete="off"><input aria-label="Add to ${t}" maxlength="80"><button class="btn" type="submit">Add</button></form>`).join('')+'<p class="hint">Removing something keeps past records.</p>';
-$('lists').onsubmit=e=>{e.preventDefault();const f=e.target,k=f.dataset.add,i=f.querySelector('input'),v=i.value.replace(/\s+/g,' ').trim();i.value='';if(!v)return;if(k==='areas')addPlace('area',v);else if(k==='events')addPlace('event',v);else if(!D.groups.some(x=>x.toLowerCase()===v.toLowerCase())){D.groups.push(v);save()}render()};
-function renderSet(){LISTS.forEach(([k])=>$('L_'+k).innerHTML=D[k].map((x,i)=>`<li><span>${esc(x)}</span><button class="lk" data-rm="${k}" data-i="${i}" type="button">Remove</button></li>`).join('')||'<li class="hint">None yet.</li>');
-$('sw').innerHTML=Object.entries(TH).map(([k,t])=>`<button type="button" class="sw1" data-th="${k}" aria-pressed="${D.theme===k}" style="background:${t[1]}">${t[0]}</button>`).join('');$('sac').value=D.accent||(TH[D.theme]||TH.lagoon)[1];$('fun').checked=!!D.fun;$('snd').checked=!!D.snd;
-$('scl').value=D.closing||'';$('sa').value=D.app;$('spinB').textContent=D.pin?'Change PIN':'Set PIN';$('spinX').hidden=!D.pin;
-$('gl').innerHTML=D.groups.map(x=>`<option value="${esc(x)}">`).join('');const reg=Object.values(D.people).filter(p=>p.type!=='guest').length,all=Object.keys(D.people).length;$('pc').textContent=reg+(all>reg?' + '+(all-reg)+' guests':'');
-const q=$('ps').value.trim().toLowerCase();$('pb').innerHTML=Object.values(D.people).filter(p=>!q||p.id.toLowerCase().includes(q)||p.name.toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name)).slice(0,60).map(p=>`<tr><td>${esc(p.id)}</td><td>${esc(p.name)}</td><td>${RL(p.type)}</td><td>${esc(p.group)}</td><td><button class="lk" data-pid="${esc(p.id)}" type="button">Delete</button></td></tr>`).join('');
-try{$('use').textContent='Using about '+Math.round(Object.keys(localStorage).filter(k=>k.startsWith('dw')).reduce((a,k)=>a+k.length+localStorage.getItem(k).length,0)/1024)+' KB of roughly 5,000 KB. Last backup: '+(D.bk?Math.round((Date.now()-D.bk)/864e5)+' days ago.':'never.')}catch(e){}}
-$('ps').oninput=renderSet;
-$('set').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.rm){const l=D[b.dataset.rm],x=l[+b.dataset.i];if(x!==undefined&&await ask('Remove "'+x+'"?','Past records are kept.','Remove',1)){l.splice(+b.dataset.i,1);fixSel();save();render()}}else if(b.dataset.pid){const q=D.people[b.dataset.pid];if(q&&await ask('Delete '+q.name+'?','Past records are kept.','Delete',1)){delete D.people[b.dataset.pid];save();render()}}};
-$('scl').onchange=()=>{D.closing=$('scl').value;save();toast(D.closing?'Auto check-out at '+D.closing:'Auto check-out is off')};
-$('sw').onclick=e=>{const b=e.target.closest('[data-th]');if(b){D.theme=b.dataset.th;D.accent='';save();theme();renderSet()}};$('sac').oninput=()=>{D.accent=$('sac').value;save();theme()};$('sacx').onclick=()=>{D.accent='';save();theme();renderSet()};$('fun').onchange=()=>{D.fun=+$('fun').checked;save()};$('snd').onchange=()=>{D.snd=+$('snd').checked;save()};$('bkn').onclick=()=>$('bk').click();
-$('sa').oninput=()=>{D.app=$('sa').value.trim()||'Door-Way';save();theme()};
-const TH={lagoon:['Lagoon','#0a5560','#f1f5f6','#fff','#13262b','#5b6f75','#d3dde0','#e1e9eb'],sunset:['Sunset','#b8480f','#fbf4ef','#fff','#2b1a12','#7a6254','#ead9cc','#f3e5da'],forest:['Forest','#1e6b3a','#f0f5f0','#fff','#14261a','#5a6f5e','#d2dfd3','#e2ebe2'],berry:['Berry','#8a2e6b','#f8f1f6','#fff','#2a1424','#76566b','#e6d3df','#f0e2eb'],slate:['Slate','#33475b','#f2f4f6','#fff','#1c2630','#617080','#d6dce2','#e4e8ec'],night:['Night','#1f8f9b','#0f1a1d','#18272b','#e8f1f2','#92a9ae','#2a3d42','#22353a']};
-function theme(){const t=TH[D.theme]||TH.lagoon,ac=D.accent||t[1],s=document.documentElement.style;['ac','bg','pn','ink','mu','ln','sg'].forEach((k,i)=>s.setProperty('--'+k,i?t[i+1]:ac));s.colorScheme=D.theme==='night'?'dark':'light';$('appn').textContent=D.app;document.title=D.app;document.querySelector('meta[name=theme-color]').content=ac}
-const roleOf=t=>{t=String(t||'').toLowerCase();return/lectur|academic|teach/.test(t)?'lecturer':/staff|admin|librar/.test(t)?'staff':/guest|visitor/.test(t)?'guest':'student'};
-const mk=(id,n,r,g)=>{id=norm(id||'');n=String(n||'').replace(/\s+/g,' ').trim();return id&&n?{id,name:n,type:roleOf(r),group:String(g||'').replace(/\s+/g,' ').trim()}:null};
-function learn(p){if(p.type!=='guest'&&p.group&&!D.groups.some(x=>x.toLowerCase()===p.group.toLowerCase()))D.groups.push(p.group)}
-$('pf').onsubmit=async e=>{e.preventDefault();const p=mk($('pi').value,$('pn').value,$('pr').value,$('pg').value);if(!p)return;if(D.people[p.id]&&D.people[p.id].name!==p.name&&!await ask('Replace this person?','ID '+p.id+' belongs to '+D.people[p.id].name+'.','Replace',1))return;D.people[p.id]=p;learn(p);save();['pi','pn','pg'].forEach(i=>$(i).value='');$('pi').focus();render();toast('Saved '+p.name)};
-function parseCSV(t){const l1=t.split(/\r?\n/,1)[0],sep=(l1.match(/;/g)||[]).length>(l1.match(/,/g)||[]).length?';':',',R=[];let r=[],c='',q=0;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'&&t[i+1]==='"'){c+='"';i++}else if(ch==='"')q=0;else c+=ch}else if(ch==='"')q=1;else if(ch===sep){r.push(c);c=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;r.push(c);R.push(r);r=[];c=''}else c+=ch}if(c||r.length){r.push(c);R.push(r)}return R.filter(r=>r.some(x=>x.trim()))}
-$('csv').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const R=parseCSV((await f.text()).replace(/^\uFEFF/,''));if(!R.length)return;const h=R[0].map(x=>x.trim().toLowerCase()),hd=h.includes('id'),c=k=>hd?h.indexOf(k):['id','name','role','group'].indexOf(k),gc=hd&&c('group')<0?['programme','program','department','dept'].map(k=>h.indexOf(k)).find(i=>i>=0):c('group');let n=0,bad=0;
-R.slice(hd?1:0).forEach(r=>{const p=mk(r[c('id')],r[c('name')],c('role')<0?'':r[c('role')],gc>=0?r[gc]:'');if(p){D.people[p.id]=p;learn(p);n++}else bad++});save();render();$('im').textContent='Imported '+n+' people.'+(bad?' Skipped '+bad+' rows with no ID or name.':'')};
-/* Backup, restore, archive */
-const okL=l=>l&&typeof l.id==='string'&&typeof l.n==='string'&&typeof l.p==='string'&&Number.isFinite(l.t)&&(l.k==='event'||l.k==='area')&&['IN','OUT','ATT'].includes(l.d);
-const strs=a=>(Array.isArray(a)?a:[]).filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim());
-$('bk').onclick=()=>{D.bk=Date.now();save();$('bkb').hidden=true;bkdl()};const bkdl=()=>dl('door-way-backup-'+dk(Date.now())+'.json',JSON.stringify({doorway:1,app:D.app,closing:D.closing,areas:D.areas,events:D.events,groups:D.groups,people:D.people,logs:L}),'application/json');
-$('rs').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let o;try{o=JSON.parse(await f.text());if(!Array.isArray(o.logs))throw 0}catch(x){return toast('That is not a Door-Way backup.','err')}
-if(!await ask('Replace everything?','This replaces all entries and people on this device with the backup ('+o.logs.length+' entries).','Replace',1))return;
-D.areas=strs(o.areas);D.events=strs(o.events);D.groups=strs(o.groups||[...(o.programmes||[]),...(o.departments||[])]);if(/^\d\d:\d\d$/.test(o.closing||''))D.closing=o.closing;if(o.app)D.app=String(o.app);D.people={};Object.values(o.people||{}).forEach(p=>{const q=p&&mk(p.id,p.name,p.type,p.group);if(q)D.people[q.id]=q});
-L=o.logs.filter(okL).map(l=>({t:l.t,id:l.id,n:l.n,r:l.r,g:l.g||'',k:l.k,p:l.p,d:l.d,...(l.a?{a:1}:{})})).sort((a,b)=>a.t-b.t);fixSel();all=1;save(1);theme();render();idle();toast('Backup restored')};
-$('arc').onclick=async()=>{const mo=Math.max(1,+$('am').value||12),cut=new Date();cut.setMonth(cut.getMonth()-mo);const old=L.filter(l=>l.t<cut.getTime());if(!old.length)return toast('Nothing older than '+mo+' months');
-if(!await ask('Archive '+old.length+' entries?','They are downloaded as a file first, then removed from this device. Keep the file safe.','Archive',1))return;
-dl('door-way-archive-to-'+dk(cut.getTime())+'.json',JSON.stringify({doorway:1,logs:old}),'application/json');L=L.filter(l=>l.t>=cut.getTime());all=1;save(1);render();toast('Archived '+old.length+' entries')};
-$('wipe').onclick=async()=>{if(await ask('Erase everything?','All entries, people and guests on this device are deleted. Download a backup first if unsure.','Erase',1)){L=[];D.people={};all=1;save(1);render();idle();toast('Erased')}};
-/* PIN, student view, tabs */
-let tab='log',unlocked=0,pending=null,idleT;const needs=()=>!!(D.pin||CFG.pin),okPin=v=>(D.pin&&hash(v)===D.pin)||(CFG.pin&&String(CFG.pin)===v);
-function gate(fn){if(!needs()||unlocked)return fn();pending=fn;$('pin').value='';$('pe').textContent='';$('pd').showModal();$('pin').focus()}
-$('pdf').onsubmit=e=>{e.preventDefault();if(okPin($('pin').value.trim())){unlocked=1;$('pd').close();arm();const f=pending;pending=null;f&&f()}else{$('pe').textContent='Wrong PIN. Try again.';$('pin').select()}};
-$('pc2').onclick=()=>{pending=null;$('pd').close()};
-function arm(){clearTimeout(idleT);if(needs()&&unlocked)idleT=setTimeout(()=>{unlocked=0;if(tab==='recs'||tab==='set'){go('log');toast('Locked after 5 minutes of no use')}},3e5)}
-['click','keydown'].forEach(v=>document.addEventListener(v,arm,true));
-$('spinB').onclick=()=>{const v=$('spin').value.trim();if(v.length<4)return toast('Use at least 4 characters.','err');D.pin=hash(v);$('spin').value='';unlocked=1;save();arm();renderSet();toast('PIN saved. Remember it: there is no reset.')};
-$('spinX').onclick=async()=>{if(await ask('Turn the PIN off?','Anyone will be able to open Records and Setup.','Turn off',1)){D.pin='';save();renderSet()}};
-function setKiosk(on){D.kiosk=on?1:0;save();if(on){unlocked=0;try{document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}else{try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}document.body.classList.toggle('kiosk',!!on);$('kx').hidden=!on;go('log')}
-$('kb').onclick=()=>setKiosk(1);$('kxb').onclick=()=>gate(()=>setKiosk(0));
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
-function go(t){if(D.kiosk&&t!=='log')t='log';if((t==='recs'||t==='set')&&!unlocked&&needs())return gate(()=>go(t));tab=t;document.querySelectorAll('[data-tab]').forEach(x=>x.hidden=x.id!==t);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));render();if(t==='log'){idle();$('idIn').focus()}}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.t));
-document.addEventListener('click',e=>{if(tab==='log'&&!e.target.closest('nav,select,button,input,label,dialog,#toast'))$('idIn').focus()});
-function render(){renderLog();if(tab==='now')renderNow();else if(tab==='recs')renderRecs();else if(tab==='set')renderSet()}
-/* Start */
-L.sort((a,b)=>a.t-b.t);{const q=new URLSearchParams(location.search).get('m');if(q==='area'||q==='event')D.mode=q}if(all&&save(1))localStorage.removeItem('dw-log');
-theme();document.body.classList.toggle('kiosk',!!D.kiosk);$('kx').hidden=!D.kiosk;render();idle();autoOut();setInterval(autoOut,6e4);
-try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
-let wl;const wake=async()=>{try{if(!document.hidden&&tab==='log'&&navigator.wakeLock&&!(wl&&!wl.released))wl=await navigator.wakeLock.request('screen')}catch(e){}};document.addEventListener('visibilitychange',wake);document.addEventListener('click',wake);
-let ip;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('inst').hidden=false});$('inst').onclick=async()=>{if(!ip)return;ip.prompt();await ip.userChoice.catch(()=>{});ip=null;$('inst').hidden=true};addEventListener('appinstalled',()=>$('inst').hidden=true);
-</script></body></html>
+
+<dialog id="cd">
+  <form method="dialog">
+    <h2 id="ct"></h2>
+    <p id="cm"></p>
+    <div class="row"><button class="btn" id="cok" value="ok">OK</button><button class="btn g" value="cancel">Cancel</button></div>
+  </form>
+</dialog>
+
+<dialog id="gd">
+  <form id="gfm" autocomplete="off">
+    <h2>Guest sign-in</h2>
+    <div class="row">
+      <div><label for="gn">Your name</label><input id="gn" required maxlength="80"></div>
+      <div><label for="go">Organisation or reason (optional)</label><input id="go" maxlength="80"></div>
+    </div>
+    <p class="hint">You get a code. Type it when you leave.</p>
+    <div class="row"><button class="btn" type="submit">Sign in</button><button class="btn g" type="button" id="gc">Cancel</button></div>
+  </form>
+</dialog>
+
+<dialog id="pd">
+  <form id="pdf">
+    <h2>Staff PIN</h2>
+    <label for="pin">Enter the PIN</label>
+    <input id="pin" type="password" autocomplete="off">
+    <p class="hint" id="pe" role="alert"></p>
+    <div class="row"><button class="btn" type="submit">Unlock</button><button class="btn g" type="button" id="pc2">Cancel</button></div>
+  </form>
+</dialog>
+
+<dialog id="nd">
+  <form id="nf" autocomplete="off">
+    <h2 id="nt">New place</h2>
+    <label for="nn" class="sr">Name</label>
+    <input id="nn" required maxlength="60">
+    <div class="row" style="margin-top:10px"><button class="btn" type="submit">Add</button><button class="btn g" type="button" id="nc">Cancel</button></div>
+  </form>
+</dialog>
+
+<noscript><p style="padding:20px">Door-Way needs JavaScript. Enable it and reload.</p></noscript>
+</body>
+</html>
